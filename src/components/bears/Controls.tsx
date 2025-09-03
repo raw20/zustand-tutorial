@@ -1,9 +1,9 @@
-import useBearSotre from "../../store/store";
+import { useBearStore } from "../../store/store";
 
 export default function Controls() {
-  const increasePopulation = useBearSotre((state) => state.increasePopulation);
-  const removeAllBears = useBearSotre((state) => state.removeAllBears);
-  const updateBears = useBearSotre((state) => state.updateBears);
+  const increasePopulation = useBearStore((state) => state.increasePopulation);
+  const removeAllBears = useBearStore((state) => state.removeAllBears);
+  const updateBears = useBearStore((state) => state.updateBears);
   return (
     <div>
       <button onClick={increasePopulation}>1씩 추가</button>
