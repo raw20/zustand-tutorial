@@ -7,7 +7,15 @@ interface BearState {
   updateBears: (newBears: number) => void;
 }
 
-const useBearSotre = create<BearState>((set) => ({
+interface PersonState {
+  firstName: string;
+  lastName: string;
+  updateFirstName: (firstName: string) => void;
+  updateLastName: (lastName: string) => void;
+  removeFirstName: () => void;
+}
+
+export const useBearStore = create<BearState>((set) => ({
   bears: 0,
   increasePopulation: () =>
     set((state: { bears: number }) => ({ bears: state.bears + 1 })),
@@ -15,4 +23,10 @@ const useBearSotre = create<BearState>((set) => ({
   updateBears: (newBears) => set({ bears: newBears }),
 }));
 
-export default useBearSotre;
+export const usePersonStore = create<PersonState>((set) => ({
+  firstName: "John",
+  lastName: "Doe",
+  updateFirstName: (firstName) => set({ firstName: firstName }),
+  updateLastName: (lastName) => set({ lastName: lastName }),
+  removeFirstName: () => set({ firstName: "" }),
+}));
